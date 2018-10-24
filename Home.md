@@ -1,4 +1,4 @@
-hello，欢迎阅读我的读书笔记。如果觉得对您有用请给一个start，万分感谢！  
+hello，欢迎阅读我的读书笔记。  
 
 以下是thread模块的目录  
 [t1-多线程基础](https://github.com/kojon/chestnut-spring/wiki/%E9%A1%B9%E7%9B%AEthread%E7%AC%94%E8%AE%B0-%E7%AB%A0%E8%8A%821-%E5%A4%9A%E7%BA%BF%E7%A8%8B%E5%9F%BA%E7%A1%80)  
