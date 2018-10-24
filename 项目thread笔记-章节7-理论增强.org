@@ -1,0 +1,64 @@
+** 线程的状态
+[[https://note.youdao.com/yws/public/resource/5d816b93d816366e35ec401c1548505c/xmlnote/AFCD528C5ACF45AC864B1300A2D6EE1B/4402]]
+** 验证NEW、RUNNABLE和TERMINATED（stateTest1）
+运行结果：
+构造方法中的状态：RUNNABLE
+main方法中的状态1：NEW
+run方法中的状态：RUNNABLE
+main方法中的状态2：TERMINATED
+分析：
+首先验证的是NEW、RUNNABLE及TERMINATED状态，
+NEW状态是线程实例化后还从未执行start()方法时的状态，而RUNNABLE状态是线程进人运行的状态，
+TERMINATED是线程被销毁时的状态。
+** 验证TIMED_WATING(stateTest2)
+运行结果：
+begin sleep
+main方法中的状态：TIMED_WAITING
+  end sleep
+分析：
+线程状态TIMED_ _WAITING代表线程执行了Thread.sleepO 方法，呈等待状态,等待时间到达，继续向下运行。
+** 验证BLOCKED (stateTest3)
+运行结果：
+a进入了业务方法！
+main方法中的t2状态：BLOCKED
+b进入了业务方法！
+分析：
+BLOCKED状态出现某一个线程在等待锁的时候。
+** 验证WAITING(stateTest4)
+运行结果：
+main方法中的t状态：WAITING
+分析：
+状态WAITING是线程执行了Object.wait()方法后所处的状态。
+** 线程组
+[[https://note.youdao.com/yws/public/resource/5d816b93d816366e35ec401c1548505c/xmlnote/E6C78066DD424E4894EB5195C442DF75/4430]]
+1级关联就是父对象中有子对象，但并不创建子孙对象。这种情况经常出现在开发中，比如创建一些线程时，为了有效地对这些线程进行组织管理，通常的情况下是创建一个线程组，然后再将部分线程归属到该组中。这样的处理可以对零散的线程对象进行有效的组织与规划。(groupAddThread)
+
+多级关联就是父对象中有子对象，子对象中再创建子对象，也就是出现子孙对象的效果了。但是此种写法在开发中不太常见，如果线程树结构设计得非常复杂反而不利于线程对象的管理,但JDK却提供了支持多级关联的线程树结构。(groupAddThreadMoreLevel)
+
+线程组自动归属：在实例化一个ThreadGroup线程组x时如果不指定所属的线程组，则x线程组自动归到当前线程对象所属的线程组中，也就是隐式地在一个线程组中添加了一个子线程组，所以在控制台中打印的线程组数量值由0变成了1。（autoAddGroup）
+
+获取根线程组：（getGroupParent）
+方法：Thread.currentThread().getThreadGroup()
+例子：
+线程：main 所在的线程组名为：main
+main线程所在的线程组的父线程组的名称是：system
+说明
+jvm的根线程组是system，再获取父线程则出现空指针异常。
+
+线程组里加线程组(mainGroup)
+
+线程组的批量停止(groupInnerStop)
+
+递归与非递归取得组内对象（groupRecurseTest）
+
+使线程具有有序性（threadRunSyn）
+
+** SimpleDateFormat非线程安全问题（formatError）
+通过new SimpleDateFormat（）解决(formatOK1)
+通过ThreadLocal<SimpleDateFormat>解决（formatOK2）
+
+** 线程中出现异常的处理（threadCreateException/Main1）
+UncaughtExceptionHandler类处理多线程中的异常进行捕捉。（threadCreateException/Main2）
+Thread.setDefaultUncaughtExceptionHandler统一添加异常处理。(threadCreateException/Main3)
+线程组内处理异常
+一个线程异常后不影响其他线程的停止需要注意的是，使用自定义java.lang.ThreadGroup线程组，并且重写uncaughtException方法处理组内线程中断行为时，每个线程对象中的run(方法内部不要有异常catch语句，如果有catch语句，则public void uncaughtException (Thread t, Throwablee)方法不执行。(threadGroup_1)(threadGroup_2)(threadExceptionMove)
